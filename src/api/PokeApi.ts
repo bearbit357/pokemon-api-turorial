@@ -1,4 +1,4 @@
-import type { HomePokeData } from "../type/domein";
+import type { HomePokeData } from "../type/domain";
 
 // fetch data from Pokeapi
 export const PokeApi = async (targeturl: string) => {

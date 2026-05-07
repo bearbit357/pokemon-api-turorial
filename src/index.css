@@ -3,6 +3,8 @@
   --color-background: #0f1012;
   --color-foreground: #c3bfb8;
   --color-card-background: #1f222d;
+  --color-accent: #093c5d;
+  --color-header-background: #202940;
 }
 @layer base {
   html {

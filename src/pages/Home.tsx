@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { CorePokeData, FormattedData, HomePokeData } from "../type/domein";
+import type { FormattedData, HomePokeData } from "../type/domain";
 import { PokeApi } from "../api/PokeApi";
 import { PokemonCard } from "../components/PokemonCard";
 
@@ -7,7 +7,9 @@ const BASEURL = "https://pokeapi.co/api/v2";
 
 export const Home = () => {
   const [isLoading, setIsLoading] = useState(false);
-  const [formattedData, setFormattedData] = useState<FormattedData[]>();
+  const [formattedData, setFormattedData] = useState<FormattedData[]>([]);
+  const [filteredData, setFilteredData] = useState<FormattedData[]>([]);
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   const fetchPokeData = async () => {
     try {
@@ -28,14 +30,40 @@ export const Home = () => {
     }
   };
 
+  const filterAndSort = () => {
+    let filtered = formattedData.filter((data) => {
+      data.name.toLowerCase().includes(searchQuery.toLowerCase());
+    });
+    setFilteredData(filtered);
+  };
+
   useEffect(() => {
     fetchPokeData();
   }, []);
 
+  useEffect(() => {
+    filterAndSort();
+  }, [searchQuery, formattedData]);
+
   return (
-    <main>
-      <div>
-        <div className="px-[max(4vw,8px)]">
+    <>
+      <header>
+        <div className="flex items-baseline justify-between px-24 py-10 bg-header-background/80">
+          <h1 className="text-5xl font-extrabold tracking-tight">
+            POKEMON API APP
+          </h1>
+          <div className="bg-accent py-4 px-6 rounded-full">
+            <input
+              className="outline-none"
+              type="text"
+              placeholder="Search Pokemons..."
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+        </div>
+      </header>
+      <main>
+        <div className="px-[max(4vw,8px)] my-8">
           {isLoading ? (
             <div>
               <div />
@@ -43,7 +71,7 @@ export const Home = () => {
             </div>
           ) : (
             <div className="grid grid-cols-2 items-center justify-center gap-5 lg:grid-cols-3">
-              {formattedData?.map((item, key) => (
+              {filteredData.map((item, key) => (
                 <div key={key}>
                   <PokemonCard data={item} />
                 </div>
@@ -51,7 +79,7 @@ export const Home = () => {
             </div>
           )}
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 };
