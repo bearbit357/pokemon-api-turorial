@@ -64,10 +64,10 @@ export const Home = () => {
           <h1 className="text-5xl font-extrabold tracking-tight">
             POKEMON API APP
           </h1>
-          <div className="bg-accent py-4 px-6 rounded-full flex gap-4">
+          <div className="bg-card-background py-4 px-6 rounded-full flex gap-4">
             <Search />
             <input
-              className="outline-none tracking-tight text-background font-extrabold"
+              className="outline-none tracking-tight text-foreground font-extrabold"
               type="text"
               placeholder="Search Pokemons..."
               onChange={(e) => setSearchQuery(e.target.value)}

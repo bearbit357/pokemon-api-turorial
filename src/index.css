@@ -5,6 +5,25 @@
   --color-card-background: #1f222d;
   --color-accent: #7d7d7d;
   --color-header-background: #202940;
+  /* type colors */
+  --color-grass: #294726;
+  --color-fire: #4a1f0f;
+  --color-water: #0f2a4a;
+  --color-bug: #2d3a0f;
+  --color-poison: #2d0f3a;
+  --color-normal: #3a3a3a;
+  --color-electric: #3a330f;
+  --color-ground: #3a2a0f;
+  --color-psychic: #3a0f2a;
+  --color-rock: #2a2a1f;
+  --color-ghost: #1f0f3a;
+  --color-dragon: #0f1f4a;
+  --color-ice: #0f2a3a;
+  --color-fighting: #3a1f0f;
+  --color-flying: #1f2a3a;
+  --color-steel: #2a2a3a;
+  --color-fairy: #3a0f2a;
+  --color-dark: #1f1f1f;
 }
 @layer base {
   html {
@@ -14,5 +33,61 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-mono);
+  }
+}
+@layer components {
+  .bg-grass {
+    background-color: var(--color-grass);
+  }
+  .bg-fire {
+    background-color: var(--color-fire);
+  }
+  .bg-water {
+    background-color: var(--color-water);
+  }
+  .bg-bug {
+    background-color: var(--color-bug);
+  }
+  .bg-poison {
+    background-color: var(--color-poison);
+  }
+  .bg-normal {
+    background-color: var(--color-normal);
+  }
+  .bg-electric {
+    background-color: var(--color-electric);
+  }
+  .bg-ground {
+    background-color: var(--color-ground);
+  }
+  .bg-psychic {
+    background-color: var(--color-psychic);
+  }
+  .bg-rock {
+    background-color: var(--color-rock);
+  }
+  .bg-ghost {
+    background-color: var(--color-ghost);
+  }
+  .bg-dragon {
+    background-color: var(--color-dragon);
+  }
+  .bg-ice {
+    background-color: var(--color-ice);
+  }
+  .bg-fighting {
+    background-color: var(--color-fighting);
+  }
+  .bg-flying {
+    background-color: var(--color-flying);
+  }
+  .bg-steel {
+    background-color: var(--color-steel);
+  }
+  .bg-fairy {
+    background-color: var(--color-fairy);
+  }
+  .bg-dark {
+    background-color: var(--color-dark);
   }
 }

@@ -29,6 +29,10 @@ export const fetchPokeDesc = async (targetpokemon: string) => {
     throw new Error("failed to fetch pokemon data");
   }
   const data: PokemonDesc = await response.json();
-  const desc = data.flavor_text_entries[0].flavor_text;
+  const desc =
+    data.flavor_text_entries
+      .find((e) => e.language.name === "en")
+      ?.flavor_text.replace(/\f/g, " ")
+      .replace(/\n/g, " ") ?? "No description available.";
   return desc;
 };
