@@ -12,9 +12,9 @@ export const PokemonDetail = () => {
   const navigate = useNavigate();
   const fetchPokemon = async () => {
     try {
+      setIsLoading(true);
       const response = await fetchPokeData(id!);
       const descRes = await fetchPokeDesc(id!);
-      setIsLoading(true);
       setPokemonDesc(descRes);
       setPokemon(response);
     } catch (err) {
@@ -68,10 +68,11 @@ export const PokemonDetail = () => {
               <h2 className="text-4xl">{pokemon.name}</h2>
               <div className="flex gap-2">
                 {pokemon.types.map((item, idx) => (
-                  <div className={`rounded-sm px-3 py-px bg-${item.type.name}`}>
-                    <p key={idx} className="text-sm">
-                      {item.type.name}
-                    </p>
+                  <div
+                    key={idx}
+                    className={`rounded-sm px-3 py-px bg-${item.type.name}`}
+                  >
+                    <p className="text-sm">{item.type.name}</p>
                   </div>
                 ))}
               </div>
