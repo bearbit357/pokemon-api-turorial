@@ -1,5 +1,5 @@
 interface PokeType {
-  Type: { name: string };
+  type: { name: string };
 }
 export interface CorePokeData {
   name: string;
