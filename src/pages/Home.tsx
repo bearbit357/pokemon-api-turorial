@@ -67,7 +67,7 @@ export const Home = () => {
           <div className="bg-accent py-4 px-6 rounded-full flex gap-4">
             <Search />
             <input
-              className="outline-none tracking-tight"
+              className="outline-none tracking-tight text-background font-extrabold"
               type="text"
               placeholder="Search Pokemons..."
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -106,8 +106,8 @@ export const Home = () => {
             </div>
           ) : (
             <div className="grid grid-cols-2 items-center justify-center gap-5 lg:grid-cols-3">
-              {filteredData.map((item, key) => (
-                <div key={key}>
+              {filteredData.map((item) => (
+                <div key={item.id}>
                   <PokemonCard data={item} />
                 </div>
               ))}

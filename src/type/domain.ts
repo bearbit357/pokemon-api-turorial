@@ -1,3 +1,6 @@
+interface PokeType {
+  Type: { name: string };
+}
 export interface CorePokeData {
   name: string;
   url: string;
@@ -13,3 +16,21 @@ export type FormattedData = {
   name: string;
   url: string;
 };
+export interface Pokemon {
+  id: number;
+  name: string;
+  height: number;
+  weight: number;
+  sprites: {
+    front_default: string;
+  };
+  types: PokeType[];
+}
+
+export interface PokemonDesc {
+  flavor_text_entries: [
+    {
+      flavor_text: string;
+    },
+  ];
+}
